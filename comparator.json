@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "sidon_upper_bound",
+    "Green31.green_31.variants.upper_eventually",
+    "Green31.green_31_upper_eventually_exists",
+    "Green31.green_31.upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,6 +1,6 @@
 name = "SidonUpperBound"
 version = "0.1.0"
-defaultTargets = ["SidonUpperBound"]
+defaultTargets = ["SidonUpperBound", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "SidonUpperBound"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
