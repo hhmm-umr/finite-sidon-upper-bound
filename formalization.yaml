@@ -41,7 +41,7 @@ sources:
       2*sqrt(2)/3 upper bound for finite Sidon sets, and no prior end-to-end Lean 4
       formalization of Green31.green_31.upper or Green31.green_31.variants.upper_eventually.
       For the weaker qualitative threshold c < 0.94349, two earlier unrefereed forum notes
-      on erdosproblems.com/forum/thread/30 (cited explicitly below as independently-proves)
+      on erdosproblems.com/forum/thread/30 (cited explicitly below as background)
       reported finite-grid rational certificates within Hou-Zhao Theorem 2.1 achieving
       strictly larger constants (0.943244... and 0.942809522...); the present proof was
       developed completely independently without consulting those documents.
@@ -51,8 +51,7 @@ sources:
     id: "https://www.erdosproblems.com/forum/thread/30"
     type: "web post"
     location: "Forum comment posted 2026-10-05 (15:04) linking A_Data_Science_Analysis_of_Erdos_Problem_30.pdf and The_limit_of_vector-valued_smoothing_for_Sidon_sets.pdf"
-    relationship: "independently-proves"
-    author_endorsement: "not-contacted"
+    relationship: "background"
     note: >-
       Earlier unrefereed forum note giving a finite rational certificate at m=512, L=8 with
       gamma < 0.942809522 (strictly above 2*sqrt(2)/3 = 0.94280904..., relying on unformalized
@@ -66,8 +65,7 @@ sources:
     id: "https://www.erdosproblems.com/forum/thread/30"
     type: "web post"
     location: "Forum comment posted 2026-08-17 (12:14)"
-    relationship: "independently-proves"
-    author_endorsement: "not-contacted"
+    relationship: "background"
     note: >-
       Earlier unrefereed forum note reporting a finite rational certificate gamma = 0.943244...
       < 0.94325 within Hou-Zhao Lemma 2.1 (with only the 161 finite covering inequalities
