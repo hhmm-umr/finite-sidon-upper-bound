@@ -4,72 +4,71 @@ version: "v0.4"
 project:
   name: "Exact Closed-Form Upper Bound for Finite Sidon Sets (Ben Green's Open Problem #31)"
   description: >-
-    An original, self-contained elementary proof and end-to-end Lean 4 formalization
-    establishing that for every integer N >= 10^7, the largest Sidon subset of {1, ..., N}
-    satisfies F(N) <= N^(1/2) + (2*sqrt(2)/3) N^(1/4) + 4/9. Since 2*sqrt(2)/3 = sqrt(8/9)
-    = 0.94280904... < 0.94349, this beats the Hou-Zhao (arXiv:2607.01169) record of 0.94349
-    without computer-assisted finite certificates, attains the sharp theoretical infimum of
-    the vector-valued smoothing framework directly with an explicit additive constant +4/9,
-    and resolves Green31.green_31.variants.upper_eventually and Green31.green_31.upper from
-    first principles using the uniform renewal function, a continuous boxcar kernel family,
-    and weighted L^2 Cauchy-Schwarz.
+    Lean 4 mechanically verifies an elementary closed-form upper bound (using no
+    computer-assisted finite certificates) establishing that for every integer N >= 10^7,
+    the largest Sidon subset of {1, ..., N} satisfies
+    F(N) <= N^(1/2) + (2*sqrt(2)/3) N^(1/4) + 4/9 (sidon_upper_bound), together with its
+    eventual (Green31.green_31.variants.upper_eventually,
+    Green31.green_31_upper_eventually_exists) and infinitely-often (Green31.green_31.upper)
+    consequences beating the Hou-Zhao (arXiv:2607.01169) threshold 0.94349. To our knowledge,
+    the exact finite bound sidon_upper_bound attaining 2*sqrt(2)/3 = 0.94280904... directly
+    for all N >= 10^7 with explicit +4/9 is presented here for the first time, while the
+    qualitative bounds c < 0.94349 independently prove results also reported in two earlier
+    unrefereed forum notes. Separately, an informal remark in the README (not mechanized in
+    Lean) argues that 2*sqrt(2)/3 is the continuous infimum of the vector-valued smoothing
+    framework over L^2([0, 1]) kernel families {f_j} normalized by sum_j (int_0^1 f_j)^2 = 1
+    with admissible boundary weights satisfying Phi(s) >= 1 for all s >= 0.
   authors:
-    - "hhmm-umr"
+    - "Nakamoto Umaru"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "hhmm-umr"
+    - "Nakamoto Umaru"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
   msc2020: ["11B83", "11B34", "05D99"]
 
 sources:
-  - title: "An exact closed-form elementary proof of F(N) <= N^(1/2) + (2*sqrt(2)/3) N^(1/4) + 4/9 for finite Sidon sets"
-    authors:
-      - "hhmm-umr"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Original elementary proof and first presentation of the explicit closed-form bound
-      F(N) <= sqrt(N) + (2*sqrt(2)/3) N^(1/4) + 4/9 for every integer N >= 10^7, directly
-      attaining the exact sharp constant 2*sqrt(2)/3 = sqrt(8/9) = 0.94280904... with zero
-      computer-assisted finite certificates and full end-to-end Lean 4 formalization from
-      first principles. A literature search conducted on 2026-12-05 across arXiv,
-      erdosproblems.com/30 (and its discussion thread), google-deepmind/formal-conjectures
-      (open and closed PRs), Ben Green's open problems list, and the Palomar Registry found
-      no published paper, arXiv preprint, or prior proof directly attaining the exact
-      2*sqrt(2)/3 upper bound for finite Sidon sets, and no prior end-to-end Lean 4
-      formalization of Green31.green_31.upper or Green31.green_31.variants.upper_eventually.
-      For the weaker qualitative threshold c < 0.94349, two earlier unrefereed forum notes
-      on erdosproblems.com/forum/thread/30 (cited explicitly below as background)
-      reported finite-grid rational certificates within Hou-Zhao Theorem 2.1 achieving
-      strictly larger constants (0.943244... and 0.942809522...); the present proof was
-      developed completely independently without consulting those documents.
   - title: "Update on the second-order constant for Erdős Problem #30 (0.9428096 certificate and 2*sqrt(2)/3 framework limit)"
     authors:
       - "John Akwei"
     id: "https://www.erdosproblems.com/forum/thread/30"
     type: "web post"
     location: "Forum comment posted 2026-10-05 (15:04) linking A_Data_Science_Analysis_of_Erdos_Problem_30.pdf and The_limit_of_vector-valued_smoothing_for_Sidon_sets.pdf"
-    relationship: "background"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
     note: >-
-      Earlier unrefereed forum note giving a finite rational certificate at m=512, L=8 with
-      gamma < 0.942809522 (strictly above 2*sqrt(2)/3 = 0.94280904..., relying on unformalized
-      Hou-Zhao Theorem 2.1) together with a companion PDF analyzing the 2*sqrt(2)/3 framework
-      limit. Cited for transparency regarding the qualitative threshold c < 0.94349 in
-      Green31.green_31.upper and upper_eventually; the exact bound sidon_upper_bound and its
-      continuous renewal proof here are original and strictly stronger.
+      A literature search on 2026-12-05 across arXiv, erdosproblems.com/30 (and its discussion
+      thread), google-deepmind/formal-conjectures (open and closed PRs), Ben Green's open
+      problems list, and the Palomar Registry found no peer-reviewed paper or arXiv preprint
+      beating Hou-Zhao (0.94349, arXiv:2607.01169), no prior proof directly attaining the exact
+      finite bound F(N) <= sqrt(N) + (2*sqrt(2)/3) N^(1/4) + 4/9 for N >= 10^7, and no prior
+      end-to-end Lean 4 formalization of Green31.green_31.upper or upper_eventually. It did
+      identify this reported, unrefereed forum note describing a finite rational certificate at
+      m=512, L=8 with gamma < 0.942809522 (relying on unformalized Hou-Zhao Theorem 2.1), which
+      as reported already yields the qualitative eventual and infinitely-often bounds
+      c < 0.94349, together with a companion GitHub PDF analyzing the 2*sqrt(2)/3 framework
+      limit. The present formalization was developed independently without consulting those
+      documents: the independent-proof relationship applies to the qualitative c < 0.94349
+      bounds to the extent established by the cited unrefereed note, while the first-presentation
+      claim is limited strictly to the exact finite bound sidon_upper_bound attaining 2*sqrt(2)/3
+      directly for all N >= 10^7 with explicit error +4/9 and no finite certificates.
   - title: "An improved constant in the second-order term: h(N) <= N^(1/2) + 0.94325 N^(1/4) + O(1)"
     authors:
       - "Josh Madeiros"
     id: "https://www.erdosproblems.com/forum/thread/30"
     type: "web post"
     location: "Forum comment posted 2026-08-17 (12:14)"
-    relationship: "background"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
     note: >-
-      Earlier unrefereed forum note reporting a finite rational certificate gamma = 0.943244...
-      < 0.94325 within Hou-Zhao Lemma 2.1 (with only the 161 finite covering inequalities
-      checked in Lean). Cited for transparency regarding the qualitative threshold c < 0.94349.
+      Reported, unrefereed forum note describing a finite rational certificate gamma =
+      0.943244... < 0.94325 within unformalized Hou-Zhao Lemma 2.1 (with only the 161 finite
+      covering inequalities checked in Lean), which as reported already yields the qualitative
+      eventual and infinitely-often bounds c < 0.94349. Recorded as independently-proves for
+      those qualitative bounds while preserving its reported, unrefereed status; the exact
+      finite bound sidon_upper_bound here was developed independently and attains 2*sqrt(2)/3
+      directly from first principles.
   - title: "An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing"
     authors:
       - "Jianfeng Hou"
@@ -138,12 +137,13 @@ related_formalizations:
 
 status:
   scope: >-
-    Unconditionally proves F(N) <= N^(1/2) + (2*sqrt(2)/3) N^(1/4) + 4/9 for every integer
-    N >= 10^7, together with Green31.green_31.variants.upper_eventually,
+    Lean 4 mechanically verifies F(N) <= N^(1/2) + (2*sqrt(2)/3) N^(1/4) + 4/9 for every
+    integer N >= 10^7 (sidon_upper_bound), together with Green31.green_31.variants.upper_eventually,
     Green31.green_31_upper_eventually_exists, and Green31.green_31.upper, with zero sorry,
     zero admit, zero native_decide, zero option overrides, and strictly the three standard
-    Lean axioms [propext, Classical.choice, Quot.sound]. The lower-bound and modular/binary
-    variants in GreensOpenProblems/31.lean are not addressed here.
+    Lean axioms [propext, Classical.choice, Quot.sound]. The smoothing-framework optimality
+    discussion in the README is an informal remark and is not mechanized in Lean. The
+    lower-bound and modular/binary variants in GreensOpenProblems/31.lean are not addressed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -153,14 +153,15 @@ automation:
     - method: "agent"
       models: ["Gemini 4 Neon"]
       framework: "AI-assisted workflow"
-      tool_setup: "Developed with the assistance of Gemini 4 Neon for proof design and Lean 4 / Mathlib formalization."
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for proof design, renewal analysis, kernel identities, and Lean 4 / Mathlib formalization."
       cost:
         spend_usd: "not tracked"
   spend_usd: "not tracked"
   notes: >-
-    Completed by hhmm-umr with the assistance of Gemini 4 Neon, covering the uniform renewal
-    function analysis, continuous boxcar kernel identities, weighted L^2 Cauchy-Schwarz bound,
-    explicit finite-N algebraic estimates, and full Lean 4 / Mathlib formalization.
+    Completed by Nakamoto Umaru with the assistance of Gemini 4 Neon in proof design and
+    Lean 4 / Mathlib formalization (covering the uniform renewal function analysis, continuous
+    boxcar kernel identities, weighted L^2 Cauchy-Schwarz bound, and finite-N algebraic
+    estimates). The resulting mathematical proof uses no computer-assisted finite certificates.
 
 fidelity:
   divergences: >-
@@ -171,21 +172,23 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "hhmm-umr"
+    - "Nakamoto Umaru"
   notes: >-
-    Completed and independently audited with the assistance of Gemini 4 Neon and Gemini 4 Carbon.
-    Verified clean compilation under lake --wfail build (zero errors, zero warnings, zero sorry,
-    zero native_decide, all 226 constants strictly within [propext, Classical.choice, Quot.sound])
-    and verified Challenge/Solution compatibility.
+    Author's AI-assisted self-assessment using Gemini 4 Neon (formalization and build checks)
+    and a separate Gemini 4 Carbon checking pass covering theorem statement alignment against
+    FormalConjectures/GreensOpenProblems/31.lean, axiom purity across all 226 constants
+    (strictly within [propext, Classical.choice, Quot.sound]), clean compilation under
+    lake --wfail build (zero errors, zero warnings, zero sorry, zero native_decide), and
+    README mathematical accuracy.
 
 alignment:
   namespace: "Green31"
   statements:
-    - source: "Original explicit finite-N closed-form Sidon upper bound (N >= 10^7)"
+    - source: "Explicit finite-N closed-form Sidon upper bound (N >= 10^7; first-presentation exact finite bound)"
       lean: "sidon_upper_bound"
       module: "Solution"
       status: "proved"
-      note: "F(N) <= sqrt(N) + (2*sqrt(2)/3) N^(1/4) + 4/9 for every integer N >= 10^7."
+      note: "F(N) <= sqrt(N) + (2*sqrt(2)/3) N^(1/4) + 4/9 for every integer N >= 10^7, using no computer-assisted finite certificates."
     - source: "Ben Green's Open Problem #31 — eventual upper bound (FormalConjectures/GreensOpenProblems/31.lean)"
       lean: "Green31.green_31.variants.upper_eventually"
       module: "Solution"
