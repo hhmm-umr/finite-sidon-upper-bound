@@ -9,7 +9,7 @@ A subset $`A \subseteq \{1, \dots, N\}`$ is a **Sidon set** (or $`B_2`$-sequence
 
 Classical work of Erdős and Turán (1941) and Lindström (1969) established $`F(N) \le N^{1/2} + N^{1/4} + 1`$. Ben Green's Open Problem #31 (closely related to Erdős Problem #30) asks for improvements to the lower-order $`N^{1/4}`$ term. Over the past few years, the leading coefficient $`\gamma`$ in $`F(N) \le N^{1/2} + \gamma N^{1/4} + O(1)`$ was lowered to $`0.998`$ by Balogh, Füredi, and Roy (2023), to $`0.98183`$ by Carter, Hunter, and O'Bryant (2025), and most recently to $`0.94349\ldots`$ by Hou and Zhao (2026) via computer-assisted 8-component vector-valued smoothing.
 
-We prove a **completely elementary, closed-form, zero-computer-assistance upper bound** that improves the leading constant to $`\frac{2\sqrt{2}}{3} = \sqrt{\frac{8}{9}} = 0.94280904\ldots < 0.94349`$:
+We give an **independent, completely elementary, closed-form, zero-computer-assistance proof** that attains the exact sharp constant $`\frac{2\sqrt{2}}{3} = \sqrt{\frac{8}{9}} = 0.94280904\ldots < 0.94349`$ directly for all $`N \ge 10^7`$:
 
 > **Theorem 1 (Explicit Closed-Form Upper Bound).**
 > For every integer $`N \ge 10^7`$, the largest Sidon subset of $`\{1, \dots, N\}`$ satisfies $`F(N) \le N^{1/2} + \frac{2\sqrt{2}}{3}\,N^{1/4} + \frac{4}{9}`$.
@@ -65,8 +65,10 @@ The following table summarizes the progression of upper bounds $`F(N) \le N^{1/2
 | Erdős–Turán (1941) / Lindström (1969) | $`1.00000`$ | Single boxcar smoothing ($`L^2`$ / double counting) |
 | Balogh–Füredi–Roy (2023) | $`0.99800`$ | Asymmetric edge weighting of intervals |
 | Carter–Hunter–O'Bryant (2025) | $`0.98183`$ | Optimized scalar smoothing + boundary weights |
-| Hou–Zhao (2026) | $`0.94349\ldots`$ | 8-component vector-valued smoothing (computer-assisted) |
-| **This repository** | $`\frac{2\sqrt{2}}{3} = 0.942809\ldots`$ | **Exact continuous boxcar family + uniform renewal weight (elementary, sharp)** |
+| Hou–Zhao (Jul 2026, arXiv) | $`0.94349\ldots`$ | 8-component vector-valued smoothing (computer-assisted) |
+| Madeiros (Aug 2026, forum note) | $`0.943244\ldots`$ | Finite rational certificate ($`m = 32`$, $`L = 5`$) in the Hou–Zhao framework |
+| Akwei (Oct 2026, forum note) | $`0.942809522\ldots`$ | Finite rational certificate ($`m = 512`$, $`L = 8`$) + note on the $`\frac{2\sqrt{2}}{3}`$ limit |
+| **This repository** | $`\frac{2\sqrt{2}}{3} = 0.94280904\ldots`$ | **Exact continuous boxcar family + uniform renewal weight (elementary, attains sharp constant directly for all $`N \ge 10^7`$, full Lean 4 proof)** |
 
 ---
 
@@ -256,7 +258,7 @@ EOF
 ## References
 
 - J. Balogh, Z. Füredi, and S. Roy, "An upper bound on the size of Sidon sets," *The American Mathematical Monthly* **130** (2023), no. 5, 437–445.
-- T. F. Bloom, "Erdős Problems — Problem #30," [erdosproblems.com/30](https://www.erdosproblems.com/30).
+- T. F. Bloom, "Erdős Problems — Problem #30," [erdosproblems.com/30](https://www.erdosproblems.com/30), and [Discussion Thread #30](https://www.erdosproblems.com/forum/thread/30) (including unrefereed finite-certificate notes by J. Madeiros, Aug 2026, and J. Akwei, Oct 2026).
 - D. Carter, Z. Hunter, and K. O'Bryant, "On the diameter of finite Sidon sets," *Acta Mathematica Hungarica* **175** (2025), no. 1, 108–126.
 - G. D. Cohen, S. Litsyn, and G. Zémor, "Binary $`B_2`$-sequences: a new upper bound," *Journal of Combinatorial Theory, Series A* **94** (2001), 152–155.
 - P. Erdős and P. Turán, "On a problem of Sidon in additive number theory, and on some related problems," *Journal of the London Mathematical Society* **16** (1941), no. 4, 212–215.
