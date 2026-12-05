@@ -10,7 +10,7 @@ A subset $`A \subseteq \{1, \dots, N\}`$ is a **Sidon set** (or $`B_2`$-sequence
 
 Classical work of Erdős and Turán (1941) and Lindström (1969) established $`F(N) \le N^{1/2} + N^{1/4} + 1`$. Ben Green's Open Problem #31 (closely related to Erdős Problem #30) asks for improvements to the lower-order $`N^{1/4}`$ term. Over the past few years, the leading coefficient $`\gamma`$ in $`F(N) \le N^{1/2} + \gamma N^{1/4} + O(1)`$ was lowered to $`0.998`$ by Balogh, Füredi, and Roy (2023), to $`0.98183`$ by Carter, Hunter, and O'Bryant (2025), and most recently to $`0.94349\ldots`$ by Hou and Zhao (2026) via computer-assisted 8-component vector-valued smoothing.
 
-We give an **independent, completely elementary, closed-form, zero-computer-assistance proof** that attains the exact sharp constant $`\frac{2\sqrt{2}}{3} = \sqrt{\frac{8}{9}} = 0.94280904\ldots < 0.94349`$ directly for all $`N \ge 10^7`$:
+We give an **independent, completely elementary, closed-form analytic proof using no computer-assisted finite certificates** that attains the exact constant $`\frac{2\sqrt{2}}{3} = \sqrt{\frac{8}{9}} = 0.94280904\ldots < 0.94349`$ directly for all $`N \ge 10^7`$:
 
 > **Theorem 1 (Explicit Closed-Form Upper Bound).**
 > For every integer $`N \ge 10^7`$, the largest Sidon subset of $`\{1, \dots, N\}`$ satisfies $`F(N) \le N^{1/2} + \frac{2\sqrt{2}}{3}\,N^{1/4} + \frac{4}{9}`$.
@@ -25,7 +25,7 @@ Since $`8 \cdot 10^{10} < 9 \cdot 94349^2 = 80{,}115{,}604{,}209`$, we have $`\f
 a(N) := \sqrt{N} + \frac{2\sqrt{2}}{3}\,N^{1/4} + \frac{4}{9}
 ```
 
-resolves both `Green31.green_31.variants.upper_eventually` and `Green31.green_31.upper` affirmatively. Moreover, as explained in the sharpness remark below, $`\frac{2\sqrt{2}}{3}`$ is the **exact sharp continuous infimum** of the entire vector-valued smoothing framework over all positive-definite smoothing kernels of arbitrary dimension and boundary width.
+resolves both `Green31.green_31.variants.upper_eventually` and `Green31.green_31.upper` affirmatively. Lean 4 mechanically verifies Theorem 1 (`sidon_upper_bound`) together with all three asymptotic formulations (`Green31.green_31.variants.upper_eventually`, `Green31.green_31_upper_eventually_exists`, and `Green31.green_31.upper`). Separately, an informal remark below (not mechanized in Lean) argues that $`\frac{2\sqrt{2}}{3}`$ is the continuous infimum of the vector-valued smoothing framework over $`L^2([0, 1])`$ kernel families $`\{f_j\}`$ normalized by $`\sum_j (\int_0^1 f_j)^2 = 1`$ with admissible boundary weights satisfying $`\Phi(s) \ge 1`$ for all $`s \ge 0`$.
 
 The proof uses only first-year calculus and Cauchy–Schwarz, combining:
 
@@ -171,7 +171,7 @@ S_r(x) := \sum_{a \in A} f_r\Bigl(\frac{x - (a - 1)}{M}\Bigr), \qquad w_r(x) := 
 
 whence $`k < q^2 + \frac{2\sqrt{2}}{3}q + \frac{4}{9} = \sqrt{N} + \frac{2\sqrt{2}}{3}N^{1/4} + \frac{4}{9}`$.
 
-### Remark: Sharpness Within Vector-Valued Smoothing
+### Informal Remark: Sharpness Within Vector-Valued Smoothing (Not Mechanized in Lean)
 
 The constant $`\frac{2\sqrt{2}}{3}`$ is the **exact sharp continuous infimum** of the entire vector-valued smoothing method. For any family of smoothing kernels $`\{f_j\}`$ supported on $`[0, 1]`$ normalized by $`\sum_j (\int_0^1 f_j)^2 = 1`$ with diagonal energy $`E_0 = \sum_j \int_0^1 f_j^2`$ and boundary weights $`\{\psi_j\}`$ satisfying $`\Phi(s) = \sum_j \int_0^1 \psi_j(s + t) f_j(t)\,dt \ge 1`$ for all $`s \ge 0`$, integrating $`\Phi(s) \ge 1`$ against the nonnegative renewal measure $`dU(s) = \delta_0(s) + U'(s)\,ds`$ and applying Cauchy–Schwarz shows that the symmetrized dual operator has exact diagonal cancellation and reduces identically to the constant kernel $`\frac{2\sqrt{2}}{3}`$, forcing $`\gamma = \sqrt{\alpha E_0} \ge \frac{2\sqrt{2}}{3}`$.
 
