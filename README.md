@@ -1,5 +1,6 @@
 # An Exact Closed-Form Upper Bound for Finite Sidon Sets (Ben Green's Open Problem #31)
 
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000029-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000029&version=1)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24852846.svg)](https://doi.org/10.5281/zenodo.24852846)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
@@ -266,7 +267,7 @@ EOF
 - B. Green, "The number of squares and $`B_h[g]`$ sets," *Acta Arithmetica* **100** (2001), no. 4, 365–390.
 - B. Green, "100 Open Problems — Problem #31," [people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf).
 - J. Hou and H. Zhao, "An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing," [arXiv:2607.01169](https://arxiv.org/abs/2607.01169) (2026).
-- B. Lindström, "A remark on $`B_4`$-sequences," *Journal of Combinatorial Theory, Series A* **7** (1969), 276–277.
+- B. Lindström, "An inequality for $`B_2`$-sequences," *Journal of Combinatorial Theory* **6** (1969), 211–212.
 - The Mathlib Community, *Mathlib4* (`v4.36.0`), [github.com/leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4).
 
 ## License
