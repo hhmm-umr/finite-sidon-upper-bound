@@ -1,5 +1,6 @@
 # An Exact Closed-Form Upper Bound for Finite Sidon Sets (Ben Green's Open Problem #31)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24852846.svg)](https://doi.org/10.5281/zenodo.24852846)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
